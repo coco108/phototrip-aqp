@@ -19,5 +19,5 @@ collections:
       - { label: "Categoría", name: "category", widget: "select", options: ["Arequipa Centro", "Tradiciones", "Paisajes", "Historia", "Moquegua", "Arquitectura"] }
       - { label: "Imagen de portada", name: "thumbnail", widget: "image" }
       - { label: "Resumen", name: "summary", widget: "text" }
-      - { label: "PDF de la revista", name: "pdf_file", widget: "file", media_folder: "imagenes/entradas/{{slug}}", public_folder: "/imagenes/entradas/{{slug}}" }
+      - { label: "PDF de la revista", name: "pdf_file", widget: "file" }
       - { label: "Contenido narrativo", name: "body", widget: "markdown" }
