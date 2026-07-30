@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHOTOTRIP | Archivo fotográfico colectivo de Arequipa</title>
+    <meta name="description" content="Un grupo de amigos fotógrafos documentando Arequipa y el sur del Perú. Un paseo de domingos para las futuras generaciones.">
+    <style>
+        /* --- VARIABLES Y RESET --- */
+        :root {
+            --bg-color: #fafafa;
+            --text-color: #1a1a1a;
+            --accent-color: #c0392b;
+            --card-bg: #ffffff;
+            --font-main: system-ui, -apple-system, sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* --- HEADER & NAV --- */
+        header {
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eaeaea;
+            background: var(--card-bg);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: var(--text-color);
+        }
+        .logo img {
+            height: 50px;
+            width: auto;
+        }
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+        .logo-text span { color: var(--accent-color); }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        nav a:hover { color: var(--accent-color); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 70vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('imagenes/entradas/calle-siglo-xx/foto-01.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 1rem;
+        }
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 4rem);
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            max-width: 700px;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+        .hero .subtitle {
+            font-size: 1rem;
+            font-style: italic;
+            opacity: 0.8;
+            margin-top: 1rem;
+        }
+
+        /* --- MANIFIESTO --- */
+        .manifesto {
+            background: var(--card-bg);
+            padding: 4rem 5%;
+            border-bottom: 1px solid #eaeaea;
+        }
+        .manifesto-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .manifesto h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-color);
+        }
+        .manifesto p {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: #444;
+            margin-bottom: 1.5rem;
+        }
+        .manifesto .quote {
+            font-style: italic;
+            font-size: 1.2rem;
+            color: #666;
+            border-left: 3px solid var(--accent-color);
+            padding-left: 1.5rem;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        /* --- CONTAINER --- */
+        .container {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 5%;
+        }
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            font-weight: 700;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        /* --- GALERÍA / BLOG GRID --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+        .card-content { padding: 1.5rem; }
+        .card-tag {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-color);
+            font-weight: 700;
+        }
+        .card-author {
+            font-size: 0.85rem;
+            color: #888;
+            margin-top: 0.3rem;
+            font-style: italic;
+        }
+        .card h3 { margin: 0.5rem 0; font-size: 1.25rem; }
+        .card p { font-size: 0.95rem; color: #666; }
+
+        /* --- ENTRADA COMPLETA (ESTILO NARRATIVO) --- */
+        .entry-full {
+            background: var(--card-bg);
+            padding: 3rem 5%;
+            margin: 2rem 0;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .entry-header {
+            max-width: 900px;
+            margin: 0 auto 2rem;
+            text-align: center;
+        }
+        .entry-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+        .entry-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .entry-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .entry-content p {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: #444;
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+        .entry-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        .entry-gallery img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        /* --- PDF VIEWER STYLES --- */
+        .pdf-viewer {
+            background: #2c2c2c;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin: 2rem 0;
+        }
+
+        .pdf-controls {
+            background: #1a1a1a;
+            padding: 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 1px solid #333;
+            flex-wrap: wrap;
+        }
+
+        .pdf-btn {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .pdf-btn:hover {
+            background: #a93226;
+            transform: translateY(-2px);
+        }
+
+        .pdf-btn:active {
+            transform: translateY(0);
+        }
+
+        .pdf-page-info {
+            color: #fff;
+            font-size: 0.95rem;
+            font-weight: 500;
+            min-width: 100px;
+            text-align: center;
+        }
+
+        .pdf-canvas-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            background: #3a3a3a;
+            min-height: 500px;
+            overflow: auto;
+        }
+
+        .pdf-canvas-container canvas {
+            max-width: 100%;
+            height: auto;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+        }
+
+        .pdf-zoom-controls {
+            background: #1a1a1a;
+            padding: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            border-top: 1px solid #333;
+            flex-wrap: wrap;
+        }
+
+        /* Fullscreen styles */
+        .pdf-viewer:fullscreen {
+            background: #000;
+            padding: 2rem;
+        }
+
+        .pdf-viewer:fullscreen .pdf-canvas-container {
+            background: #000;
+            height: calc(100vh - 200px);
+        }
+
+        /* --- EL COLECTIVO --- */
+        .collective {
+            background: #f5f5f5;
+            padding: 4rem 5%;
+            margin: 4rem 0;
+        }
+        .collective-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+        .photographer-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        .photographer-card img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1.5rem;
+            border: 3px solid var(--accent-color);
+        }
+        .photographer-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+        .photographer-card .style {
+            font-size: 0.9rem;
+            color: var(--accent-color);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+        .photographer-card p {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #1a1a1a;
+            color: #fff;
+            padding: 3rem 5% 2rem;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .footer-content h3 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+        .footer-content p {
+            color: #ccc;
+            line-height: 1.8;
+            margin-bottom: 0.5rem;
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid #333;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            nav ul { gap: 1rem; font-size: 0.9rem; }
+            .hero { height: 60vh; }
+            .manifesto p { font-size: 1rem; }
+            .entry-header h2 { font-size: 1.8rem; }
+            
+            .pdf-controls,
+            .pdf-zoom-controls {
+                gap: 0.5rem;
+            }
+            
+            .pdf-btn {
+                padding: 0.5rem 0.8rem;
+                font-size: 0.8rem;
+            }
+            
+            .pdf-canvas-container {
+                padding: 1rem;
+                min-height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 🌟 WIDGET DE NETLIFY IDENTITY (Obligatorio para el login) -->
+    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+
+    <header>
+        <a href="#" class="logo">
+            <img src="imagenes/logo/phototrip-logo.png" alt="PHOTOTRIP Logo">
+            <div class="logo-text">PHOTO<span>TRIP</span></div>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#manifiesto">Manifiesto</a></li>
+                <li><a href="#archivo">Archivo</a></li>
+                <li><a href="#colectivo">El Colectivo</a></li>
+                <li><a href="/admin">Publicar</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="inicio">
+        <h1>Arequipa a través de nuestros lentes</h1>
+        <p>
+            Somos un grupo de amigos fotógrafos que cada domingo salimos a caminar la ciudad. 
+            No buscamos la perfección técnica ni el reconocimiento. Solo queremos dejar registro 
+            de cómo se ve Arequipa hoy, desde la mirada de cada uno de nosotros.
+        </p>
+        <p class="subtitle">
+            Para que las futuras generaciones sepan cómo era nuestra tierra.
+        </p>
+    </section>
+
+    <!-- MANIFIESTO -->
+    <section class="manifesto" id="manifiesto">
+        <div class="manifesto-content">
+            <h2>Nuestro Manifiesto</h2>
+            <p>
+                PHOTOTRIP nació un domingo cualquiera, cuando varios amigos decidieron salir con sus cámaras 
+                a recorrer Arequipa. No había agenda, no había clientes, no había presión. Solo el gusto 
+                compartido por la fotografía y por nuestra ciudad.
+            </p>
+            <p>
+                Con el tiempo, esos paseos se volvieron tradición. Y las fotos que tomábamos dejaron de ser 
+                solo recuerdos personales para convertirse en un archivo colectivo de la Ciudad Blanca.
+            </p>
+            <div class="quote">
+                "Cada uno de nosotros ve Arequipa diferente. Uno se fija en las sombras del sillar, otro en 
+                las caras de la gente, otro en los detalles que pasan desapercibidos. Pero todos compartimos 
+                el mismo amor por esta tierra. Este archivo es la suma de esas miradas."
+            </div>
+            <p>
+                No somos profesionales. No vendemos fotos. No hacemos esto por fama. Lo hacemos porque 
+                creemos que cada generación debe dejar testimonio de su tiempo. Y el nuestro se cuenta 
+                en imágenes.
+            </p>
+        </div>
+    </section>
+
+    <!-- ENTRADA EJEMPLO CON VISOR DE PDF -->
+    <article class="entry-full" id="entrada-ejemplo">
+        <div class="entry-header">
+            <h2>Paseo por la Calle Siglo XX y alrededores</h2>
+            <div class="entry-meta">
+                <span>📅 Domingo, 15 de Octubre 2023</span>
+                <span>📍 Arequipa Centro</span>
+                <span>📷 Fotos: Reynaldo Bedoya</span>
+            </div>
+        </div>
+        
+        <div class="entry-content">
+            <p>
+                Para Arequipa la calle Siglo XX ha sido por muchos años una de las más importantes de la ciudad, 
+                sobre todo como centro de comercio, cosa que actualmente ha cambiado, sigue siendo un punto de 
+                venta de muchos productos pero ya en menor medida; pero el tiempo no ha hecho desaparecer aquellos 
+                pintorescos personajes que aún están allí intentando vendernos algo, aun esta llenos de detalles 
+                encantadores claro para el que sabe buscarlos entre lo cotidiano.
+            </p>
+            
+            <!-- VISOR DE PDF INTEGRADO -->
+            <div class="flipbook-container">
+                <h3 style="text-align: center; margin: 2rem 0; color: var(--accent-color);">
+                    📖 Ver como revista
+                </h3>
+                <div data-pdf="imagenes/entradas/calle-siglo-xx/revista.pdf"></div>
+                <p style="text-align: center; margin-top: 1rem; color: #666; font-size: 0.9rem;">
+                    Usa los controles para navegar, hacer zoom o ver en pantalla completa
+                </p>
+            </div>
+            
+            <p>
+                Comenzamos este trip a modo de un paseo cotidiano en el hospital Goyeneche, mítico nosocomio 
+                lleno de historia, lamentablemente no pudimos entrar, nos queda como tarea pendiente para próximas 
+                salidas, continuamos no dejando de fotografiar el monumento a Goyeneche, algunas viejas casas que 
+                al ver su fachada nos muestra la época que fueron construidas y el centro comercial Don Ramón, 
+                lleno de mercancías listas para vender.
+            </p>
+            
+            <p>
+                Pasamos por una vieja construcción que nos hace levantar las cámaras y tomar muchas fotos del 
+                viejo penal, ahora es sólo una vieja sombra de lo que fue, pero aun causa un poco de temor verlo 
+                sobre todo al intentar imaginar todas las cosas que pasaron en ese lugar.
+            </p>
+            
+            <p>
+                Terminamos nuestra aventura en la Plaza España frente al palacio de Justicia, el maltratado 
+                Neptuno que muchas veces ha sido víctima de los vándalos y barristas, y la iglesia de Santa 
+                Marta que aun en misa nos permitió despedir este trip, corto pero muy significativo.
+            </p>
+        </div>
+    </article>
+
+    <!-- ARCHIVO FOTOGRÁFICO -->
+    <main class="container" id="archivo">
+        <h2 class="section-title">Archivo Fotográfico</h2>
+        <p class="section-subtitle">Una selección de nuestros paseos dominicales</p>
+        <div class="grid">
+            <!-- Artículo 1 -->
+            <a href="#entrada-ejemplo" class="card">
+                <img src="imagenes/entradas/calle-siglo-xx/foto-01.jpg" alt="Calle Siglo XX">
+                <div class="card-content">
+                    <span class="card-tag">Arequipa Centro</span>
+                    <p class="card-author">Foto: Reynaldo Bedoya</p>
+                    <h3>Paseo por la Calle Siglo XX</h3>
+                    <p>Un recorrido por el antiguo centro comercial y sus personajes pintorescos.</p>
+                </div>
+            </a>
+
+            <!-- Artículo 2 -->
+            <a href="#" class="card">
+                <img src="imagenes/entradas/hospital-goyeneche/foto-01.jpg" alt="Hospital Goyeneche">
+                <div class="card-content">
+                    <span class="card-tag">Historia</span>
+                    <p class="card-author">Foto: [Nombre del fotógrafo]</p>
+                    <h3>Hospital Goyeneche: Mítico nosocomio</h3>
+                    <p>La historia de uno de los hospitales más antiguos de Arequipa.</p>
+                </div>
+            </a>
+
+            <!-- Artículo 3 -->
+            <a href="#" class="card">
+                <img src="imagenes/entradas/viejo-penal/foto-01.jpg" alt="Viejo Penal">
+                <div class="card-content">
+                    <span class="card-tag">Arquitectura</span>
+                    <p class="card-author">Foto: [Nombre del fotógrafo]</p>
+                    <h3>El viejo penal: Una sombra de lo que fue</h3>
+                    <p>Las ruinas de lo que alguna vez fue la cárcel de la ciudad.</p>
+                </div>
+            </a>
+        </div>
+    </main>
+
+    <!-- EL COLECTIVO -->
+    <section class="collective" id="colectivo">
+        <div class="container">
+            <h2 class="section-title">El Colectivo</h2>
+            <p class="section-subtitle">Los fotógrafos detrás de este archivo</p>
+            <div class="collective-grid">
+                <!-- Fotógrafo 1 -->
+                <div class="photographer-card">
+                    <img src="imagenes/colectivo/reynaldo-bedoya.jpg" alt="Reynaldo Bedoya">
+                    <h3>Reynaldo Bedoya</h3>
+                    <div class="style">Fotografía documental</div>
+                    <p>
+                        Fundador del colectivo. Se enfoca en capturar la vida cotidiana y las tradiciones 
+                        de los barrios tradicionales de Arequipa.
+                    </p>
+                </div>
+
+                <!-- Fotógrafo 2 -->
+                <div class="photographer-card">
+                    <img src="imagenes/colectivo/fotografo-02.jpg" alt="Fotógrafo 2">
+                    <h3>[Nombre del fotógrafo]</h3>
+                    <div class="style">[Estilo fotográfico]</div>
+                    <p>
+                        [Breve descripción del fotógrafo y su enfoque]
+                    </p>
+                </div>
+
+                <!-- Fotógrafo 3 -->
+                <div class="photographer-card">
+                    <img src="imagenes/colectivo/fotografo-03.jpg" alt="Fotógrafo 3">
+                    <h3>[Nombre del fotógrafo]</h3>
+                    <div class="style">[Estilo fotográfico]</div>
+                    <p>
+                        [Breve descripción del fotógrafo y su enfoque]
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <h3>PHOTOTRIP</h3>
+            <p>Un archivo fotográfico colectivo de Arequipa y el sur del Perú.</p>
+            <p>Hecho con cariño por un grupo de amigos fotógrafos.</p>
+            <p style="margin-top: 1.5rem; font-size: 0.9rem;">
+                Blog original: <a href="https://phototripaqp.blogspot.com/" target="_blank" style="color: var(--accent-color);">phototripaqp.blogspot.com</a>
+            </p>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 PHOTOTRIP - Archivo fotográfico colectivo.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.85rem;">
+                Este proyecto no tiene fines comerciales. Es un registro visual para las futuras generaciones.
+            </p>
+        </div>
+    </footer>
+
+    <!-- PDF Viewer Script -->
+    <script src="js/pdf-viewer.js"></script>
+
+    <!-- 🌟 CONFIGURACIÓN PARA QUE EL CORREO DE NETLIFY FUNCIONE CORRECTAMENTE -->
+    <script>
+      if (window.netlifyIdentity) {
+        window.netlifyIdentity.on("init", user => {
+          if (!user) {
+            window.netlifyIdentity.on("login", () => {
+              document.location.href = "/admin/";
+            });
+          }
+        });
+        
+        // Esto captura el enlace del correo y muestra la ventana para crear contraseña
+        window.netlifyIdentity.on("confirmation", () => {
+          window.location.href = "/admin/";
+        });
+      }
+    </script>
+
+</body>
+</html>

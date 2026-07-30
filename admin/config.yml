@@ -1,0 +1,23 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "imagenes/entradas"
+public_folder: "/imagenes/entradas"
+
+collections:
+  - name: "entradas"
+    label: "Entradas del Blog"
+    folder: "entradas"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Título", name: "title", widget: "string" }
+      - { label: "Fecha de publicación", name: "date", widget: "datetime" }
+      - { label: "Ubicación", name: "location", widget: "string" }
+      - { label: "Fotógrafo", name: "author", widget: "string" }
+      - { label: "Categoría", name: "category", widget: "select", options: ["Arequipa Centro", "Tradiciones", "Paisajes", "Historia", "Moquegua", "Arquitectura"] }
+      - { label: "Imagen de portada", name: "thumbnail", widget: "image" }
+      - { label: "Resumen", name: "summary", widget: "text" }
+      - { label: "PDF de la revista", name: "pdf_file", widget: "file", media_folder: "imagenes/entradas/{{slug}}", public_folder: "/imagenes/entradas/{{slug}}" }
+      - { label: "Contenido narrativo", name: "body", widget: "markdown" }
